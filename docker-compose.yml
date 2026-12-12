@@ -1,16 +1,18 @@
 services:
   windows:
-    image: dockurr/windows
+    image: ghcr.io/dockur/windows
     container_name: windows
     environment:
       VERSION: "10"
-      USERNAME: ${WINDOWS_USERNAME:-Docker}
-      PASSWORD: ${WINDOWS_PASSWORD:-admin}
-      RAM_SIZE: "3G"
-      CPU_CORES: "2"
-      DISK_SIZE: "20G"
-      # اگر KVM کار نکرد، این خط را از کامنت دربیار:
-      # KVM: "N"
+      RAM_SIZE: "half"
+      DISK_SIZE: "max"
+      CPU_CORES: "max"
+      DISK_MINIMUM: "1G"
+      USERNAME: "Docker"
+      PASSWORD: "admin"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
     cap_add:
       - NET_ADMIN
     ports:
@@ -18,12 +20,6 @@ services:
       - "3389:3389/tcp"
       - "3389:3389/udp"
     volumes:
-      - windows-data:/storage
-    devices:
-      - /dev/kvm
-      - /dev/net/tun
-    stop_grace_period: 2m
+      - ./windows:/storage
     restart: on-failure
-
-volumes:
-  windows-data:
+    stop_grace_period: 2m
