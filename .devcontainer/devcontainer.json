@@ -1,0 +1,31 @@
+{
+  "name": "Windows 10 in Docker",
+  "service": "windows",
+  "containerEnv": {
+    "VERSION": "10"
+  },
+  "forwardPorts": [8006, 3389],
+  "portsAttributes": {
+    "8006": {
+      "label": "Windows Web (noVNC)",
+      "onAutoForward": "openBrowser"
+    },
+    "3389": {
+      "label": "RDP",
+      "onAutoForward": "silent"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "dockerComposeFile": "../docker-compose.yml",
+  "initializeCommand": "docker system prune --all --force || true",
+  "postCreateCommand": "echo 'Windows is starting... Open the forwarded port 8006 to access the desktop.'",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
