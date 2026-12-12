@@ -1,45 +1,33 @@
-# Windows in Docker + Web Controls
-
-[باز کردن مستقیم در Codespaces](https://codespaces.new/m4778942-boop/windows-in-docker-web?quickstart=1)
+# Windows 10 in Codespaces
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/m4778942-boop/windows-in-docker-web?quickstart=1)
 
-**یک کلیک به لینک بالا یا بدج بزن تا مستقیم بری تو کامپیوتر مجازی Windows!**
+لینک مستقیم: https://codespaces.new/m4778942-boop/windows-in-docker-web?quickstart=1
 
-بعد از باز شدن Codespace، پورت **8006** به صورت خودکار فوروارد می‌شه و می‌تونی مستقیم بری تو دسکتاپ Windows.
+## قبل از شروع
 
----
+Codespace قدیمی را حذف کن. اگر همان را دوباره باز کنی، کانفیگ خراب قبلی باقی می‌ماند.
 
-اجرای Windows 10 داخل Docker (با dockurr/windows) و سایت وب برای شورتکات و کنترل‌های مجازی.
+1. برو به https://github.com/codespaces
+2. Codespace های این ریپو را Delete کن
+3. لینک بالا را باز کن
 
-## ویژگی‌ها
+## ورود به ویندوز
 
-- اجرای خودکار Windows با KVM
-- دسترسی مستقیم از مرورگر روی پورت **8006**
-- RDP روی پورت **3389**
-- سایت وب با Gamepad و Keyboard مجازی
+خود Workspace ممکن است ارور بدهد. این باگ شناخته‌شده Codespaces است، چون کانتینر ویندوز یک محیط برنامه‌نویسی عادی نیست.
 
-## راه آسان (توصیه شده)
+ویندوز اینجاست:
 
-1. روی بدج بالا یا لینک کلیک کن.
-2. منتظر بمان تا Codespace ساخته شود (چند دقیقه طول می‌کشه).
-3. پورت 8006 را باز کن (یا خودش باز می‌کنه).
-4. وارد دسکتاپ Windows شو!
+- تب **Ports**
+- پورت **8006** را باز کن (عنوانش Windows است)
 
-اگر فضا کم بود، مراحل تغییر data-root را دستی در ترمینال انجام بده و Codespace رو ریستارت کن.
+اولین بار دانلود و نصب حدود ۱۰ تا ۲۰ دقیقه طول می‌کشد. صفحه را نبند.
 
-## سایت وب کنترل‌ها
+یوزرنیم: `Docker`  
+پاسورد: `admin`
 
-در Codespace اجرا کن:
-```bash
-python3 -m http.server 8080
-```
-سپس پورت 8080 را باز کن برای دیدن Gamepad و Keyboard مجازی.
+## اگر پورت 8006 نیامد
 
-## نکات
+Codespace رایگان گاهی KVM ندارد یا دیسکش کم است. در این حالت ویندوز بالا نمی‌آید. ماشین بزرگ‌تر (4-core / دیسک بیشتر) را موقع ساخت Codespace انتخاب کن.
 
-- اولین بار چند دقیقه طول می‌کشه تا Windows دانلود و نصب شود.
-- یوزرنیم پیش‌فرض: Docker / پاسورد: admin
-- برای گیمپد واقعی در Windows ابزار نصب کن.
-
-Based on [dockurr/windows](https://github.com/dockur/windows).
+پروژه بر اساس [dockur/windows](https://github.com/dockur/windows) است.
