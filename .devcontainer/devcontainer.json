@@ -1,30 +1,20 @@
 {
-  "name": "Windows 10 in Docker",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "forwardPorts": [8006, 3389, 8080],
+  "name": "Windows 10",
+  "service": "windows",
+  "forwardPorts": [8006, 3389],
   "portsAttributes": {
     "8006": {
-      "label": "Windows Web (noVNC)",
+      "label": "Windows",
       "onAutoForward": "notify"
     },
     "3389": {
       "label": "RDP",
       "onAutoForward": "silent"
-    },
-    "8080": {
-      "label": "Control Panel",
-      "onAutoForward": "notify"
     }
   },
-  "postCreateCommand": "bash -c 'docker compose up -d && echo \"Windows container started. Wait 2-5 minutes then open port 8006.\"'",
-  "customizations": {
-    "vscode": {
-      "settings": {
-        "terminal.integrated.defaultProfile.linux": "bash"
-      }
-    }
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
   },
-  "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
-  }
+  "dockerComposeFile": "codespaces.yml",
+  "initializeCommand": "docker system prune --all --force || true"
 }
