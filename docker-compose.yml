@@ -9,6 +9,8 @@ services:
       RAM_SIZE: "3G"
       CPU_CORES: "2"
       DISK_SIZE: "20G"
+      # اگر KVM کار نکرد، این خط را از کامنت دربیار:
+      # KVM: "N"
     cap_add:
       - NET_ADMIN
     ports:
