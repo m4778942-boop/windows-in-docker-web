@@ -20,7 +20,7 @@
   },
   "dockerComposeFile": "../docker-compose.yml",
   "initializeCommand": "docker system prune --all --force || true",
-  "postCreateCommand": "echo 'Windows is starting... Open the forwarded port 8006 to access the desktop.'",
+  "postCreateCommand": "echo 'Windows is starting... Wait a few minutes then open port 8006.'",
   "customizations": {
     "vscode": {
       "settings": {
