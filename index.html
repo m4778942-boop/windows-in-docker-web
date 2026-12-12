@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows Docker Control Panel</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #eee;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { text-align: center; color: #00d4ff; }
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 15px 0;
+      backdrop-filter: blur(10px);
+    }
+    button, .btn {
+      background: #00d4ff;
+      color: #000;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover { background: #00a8cc; }
+    .gamepad {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .dpad {
+      display: grid;
+      grid-template-columns: 60px 60px 60px;
+      grid-template-rows: 60px 60px 60px;
+      gap: 5px;
+    }
+    .dpad button {
+      width: 60px;
+      height: 60px;
+      font-size: 20px;
+      background: #333;
+      color: #fff;
+    }
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .keyboard {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .key-row {
+      display: flex;
+      gap: 4px;
+    }
+    .key {
+      width: 40px;
+      height: 40px;
+      background: #444;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      font-size: 14px;
+    }
+    .key:active, .key.active { background: #00d4ff; color: #000; }
+    .key.wide { width: 80px; }
+    .key.space { width: 200px; }
+    #status { text-align: center; margin: 10px; font-size: 18px; }
+    .note { font-size: 14px; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💻 Windows in Docker - پنل کنترل</h1>
+
+    <div class="card">
+      <h2>🔗 شورتکات به Windows</h2>
+      <p>بعد از اجرای <code>docker-compose up</code>، پورت 8006 را باز کنید:</p>
+      <button onclick="window.open('http://localhost:8006', '_blank')">باز کردن Windows (localhost:8006)</button>
+      <button onclick="window.open(window.location.origin.replace(/:\d+$/, '') + ':8006', '_blank')">تلاش با آدرس فعلی</button>
+      <p class="note">در Codespaces پورت 8006 را از لیست Ports فوروارد کنید. کیبورد و ماوس در noVNC کار می‌کند.</p>
+    </div>
+
+    <div class="card">
+      <h2>🎮 Virtual Gamepad</h2>
+      <p class="note">این گیمپد برای تست محلی است. برای کنترل Windows بهتر است از RDP + ابزار ماپینگ استفاده کنید.</p>
+      <div class="gamepad">
+        <div class="dpad">
+          <div></div>
+          <button ontouchstart="padPress('up')" onmousedown="padPress('up')" onmouseup="padRelease()" ontouchend="padRelease()">↑</button>
+          <div></div>
+          <button ontouchstart="padPress('left')" onmousedown="padPress('left')">←</button>
+          <div></div>
+          <button ontouchstart="padPress('right')" onmousedown="padPress('right')">→</button>
+          <div></div>
+          <button ontouchstart="padPress('down')" onmousedown="padPress('down')">↓</button>
+          <div></div>
+        </div>
+        <div class="buttons">
+          <button style="background:#e74c3c" onmousedown="padPress('A')">A</button>
+          <button style="background:#2ecc71" onmousedown="padPress('B')">B</button>
+          <button style="background:#3498db" onmousedown="padPress('X')">X</button>
+          <button style="background:#f1c40f" onmousedown="padPress('Y')">Y</button>
+        </div>
+      </div>
+      <div id="status">آماده</div>
+    </div>
+
+    <div class="card">
+      <h2>⌨️ On-screen Keyboard (برای تایپ)</h2>
+      <p class="note">کلیک کنید تا کاراکتر به فیلد زیر اضافه شود (دمو). برای Windows از کیبورد noVNC استفاده کنید.</p>
+      <input type="text" id="typed" placeholder="متن تایپ شده اینجا نمایش داده می‌شود..." style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:none;">
+      <div class="keyboard" id="keyboard"></div>
+    </div>
+
+    <div class="card">
+      <h2>📋 راهنمای سریع</h2>
+      <ol>
+        <li>Codespace را با رپو باز کنید</li>
+        <li>مراحل تغییر data-root داکر را انجام دهید</li>
+        <li><code>docker-compose up -d</code></li>
+        <li>پورت 8006 را فوروارد و باز کنید</li>
+        <li>این صفحه را با <code>python3 -m http.server</code> سرو کنید</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    const keys = [
+      ['1','2','3','4','5','6','7','8','9','0'],
+      ['q','w','e','r','t','y','u','i','o','p'],
+      ['a','s','d','f','g','h','j','k','l'],
+      ['z','x','c','v','b','n','m',',','.'],
+      ['space', 'backspace']
+    ];
+
+    const kb = document.getElementById('keyboard');
+    keys.forEach(row => {
+      const rowDiv = document.createElement('div');
+      rowDiv.className = 'key-row';
+      row.forEach(k => {
+        const key = document.createElement('div');
+        key.className = 'key' + (k === 'space' ? ' space' : k === 'backspace' ? ' wide' : '');
+        key.textContent = k === 'space' ? '⌘' : k === 'backspace' ? '←' : k;
+        key.onclick = () => typeKey(k);
+        rowDiv.appendChild(key);
+      });
+      kb.appendChild(rowDiv);
+    });
+
+    function typeKey(k) {
+      const input = document.getElementById('typed');
+      if (k === 'backspace') {
+        input.value = input.value.slice(0, -1);
+      } else if (k === 'space') {
+        input.value += ' ';
+      } else {
+        input.value += k;
+      }
+    }
+
+    function padPress(btn) {
+      document.getElementById('status').textContent = 'دکمه فشرده شد: ' + btn;
+    }
+    function padRelease() {
+      document.getElementById('status').textContent = 'رها شد';
+    }
+  </script>
+</body>
+</html>
